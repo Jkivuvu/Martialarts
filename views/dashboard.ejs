@@ -1,0 +1,61 @@
+<!DOCTYPE HTML>
+<!--
+	Directive by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+<%- include('partials/Header.ejs') %>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<div id="header">
+				<% if (is_loggedIn == 0) {%>
+				<span class="logo icon fa-paper-plane"></span>
+				<h1>Hi. This is Directive.</h1>
+				<p>A responsive HTML5 + CSS3 site template designed by <a href="http://html5up.net">HTML5 UP</a>
+				<br />
+				and released for free under the <a href="http://html5up.net/license">Creative Commons license</a>.</p>
+				<%}else{%>
+				<span class="logo icon fa-paper-plane"></span>
+				<h1>Hi. <%=user.firstname%> <%=user.lastname%>.</h1>
+				<p>A responsive HTML5 + CSS3 site template designed by <a href="http://html5up.net">HTML5 UP</a>
+				<br />
+				and released for free under the <a href="http://html5up.net/license">Creative Commons license</a>.</p>
+				<%}%>
+			</div>
+
+            		<!-- Main -->
+			<div id="main">
+
+				<header class="major container medium">
+					<h2>Your Classes</h2>
+					<!--
+					<p>Tellus erat mauris ipsum fermentum<br />
+					etiam vivamus nunc nibh morbi.</p>
+					-->
+				</header>
+
+                    <div class="box alt container">
+						<% for (let i = 0; i < user_data.length; i++) { %>
+					<section class="feature left">
+                        
+						<a href="#" class="CoachImg image icon"><img src=<%= img_url[i] %> alt="" /></a>
+						<div class="content">
+							<h3><%=user_data[i].classname%></h3>
+                            <% if (user_data[i].class_type == 'One-time'){%>
+							<p>Your access to this class ends on <%=user_classes[i].purchase_end_date%>.</p>
+                            <%}else{%> 
+                            <p>Your are subscribed let go get that UFC belt.</p>
+                            <%}%>
+							<p>Coached by: <a href="/CoachBio/<%=coachdata[i].id%>"><%=coachdata[i].firstname%> <%=coachdata[i].lastname%> </a></p>
+						</div>
+					</section>
+					<%}%>
+            </div>
+        </div>
+
+		<!-- Footer -->
+		<%- include('partials/Footer.ejs') %>
+	</body>
+</html>

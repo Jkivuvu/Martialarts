@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/Header.ejs') %>
+<% var error = typeof error !== 'undefined' ? error : null; %>
+
+<body style="background-color: black;">
+
+
+<% if (error) { %>
+    <div style="color: red;"><%= error %></div>
+<% } %>
+<div style="padding: 7.5rem;">
+<p>Administrator Login</p>
+<form action="/adminLogin" method="POST">
+    <label for="email">Enter your email</label><br>
+    <input type="email" name="email"><br>
+    <label for="pwd">Enter Password</label><br>
+    <input type="password" id="pwd" name="pwd" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"><br>
+    <input type="submit">
+</form>
+</div>
+<div style="padding-top: 7.5rem;">
+<%- include('partials/Footer.ejs') %> 
+</div>  
+</body>

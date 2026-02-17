@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/Header.ejs') %>
+<body class="is-preload">
+
+    <!-- Header -->
+        <div id="header" >
+            <span class="logo icon fa-paper-plane"></span>    
+            <h1><%=coachbio.firstname%> <%=coachbio.lastname%></h1>
+            <p><%=coachbio.artform%> Coach</p>
+        </div>
+
+        <div class="box alt container" style="padding-bottom: 5rem; padding-top: 5rem;">
+            <div class="content" style="padding-top: 5rem;">
+            <p><%=coachbio.martial_bg%></p>
+            </div>
+                <footer class="major container medium">
+                <ul class="actions special">
+                <li><a href="/Register" class="button">Join our crew</a></li>
+                </ul>
+            </footer>
+        </div>
+        <%- include('partials/Footer.ejs') %>            	
+</body>

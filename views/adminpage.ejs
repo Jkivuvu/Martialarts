@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/Header.ejs') %>
+<% var error = typeof error !== 'undefined' ? error : null; %>
+<body>
+
+<div style="padding: 7.5rem;">
+<% if (art_edit == 0) {%>
+<form action="/ArtPic" method="POST" enctype="multipart/form-data">
+    <label for="Title">Martial Art</label><br>
+    <input type="text" name="Martial_Art"><br>
+    <label for="Title">Summary</label><br>
+    <textarea type="text" name="Summary" rows="10" cols="15"></textarea><br>
+    <label for="Title">Upload Martial Art Picture</label><br>
+    <input type="file" name="image" required>
+    <input type="submit">
+</form>
+<%} else if (art_edit == 1){%>
+<form action="/EditMartials" method="POST">
+    <label for="Title">Martial Art</label><br>
+    <input type="text" name="Martial_Art" value="<%=the_art.art_form%>"><br>
+    <label for="Title">Summary</label><br>
+    <textarea type="text" name="Summary" rows="10" cols="15"><%=the_art.art_description%></textarea><br>
+    <!--<label for="Title">Upload Martial Art Picture</label><br>
+    <input type="file" name="image" required>-->
+    <input type="hidden" name="id" value="<%= the_art.id %>">
+    <input type="hidden" name="artName" value="<%= art_name %>">
+    <input type="submit" value="Update">
+</form>
+<%}%>
+</div>
+<div style="padding-top: 7.5rem;">
+<%- include('partials/Footer.ejs') %> 
+</div>  
+</body>
+
+
+<script>
+
+   /* document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+    const myFile = document.getElementById('myFile');
+    const formData = new FormData();
+    formData.append("photo", myFile.myFile);
+    
+    fetch('http://127.0.0.1:3000/UploadCoachPic', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(res => res.json())
+    .then(data => console.log(data));
+    });*/
+</script>
+
+</body>
+</html>

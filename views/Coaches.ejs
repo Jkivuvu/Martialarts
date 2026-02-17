@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/Header.ejs') %>
+
+<body class="is-preload">
+            <div id="main">
+
+				<header class="major container medium">
+					<h2>We have experimented
+					<br />
+					coaches that are ready
+					<br />
+					to offer their expertise</h2>
+					<!--
+					<p>Tellus erat mauris ipsum fermentum<br />
+					etiam vivamus nunc nibh morbi.</p>
+					-->
+				</header>
+
+
+                    <div class="box alt container">
+						<% for (let i = 0; i < coaches.length; i++) { %>
+					<section class="feature left">
+                        
+						<a href="/CoachBio/<%= coaches[i].id %>" id ="<%= coaches[i].id %>" class="CoachImg image icon"><img src=<%= coaches[i].img_url %> alt="" /></a>
+						<div class="content">
+							<h3><%=coaches[i].firstname%> <%=coaches[i].lastname%></h3>
+							<p><%=coaches[i].martial_bg.slice(0, 200)%> ...<a href="/CoachBio/<%= coaches[i].id %>"> Read More.</a></p>
+							<% if(adminLogged_in == 1){%>
+                                <a href="/EditCoach/<%= coaches[i].id%>" class="btn btn-secondary"> Edit </a>
+                                <a href="/DeleteCoach/<%=coaches[i].id%>" class="btn btn-primary"> Delete </a>
+							<%}%>
+						</div>
+					</section>
+					<%}%>
+                    <!--<section class="feature left">
+                        
+						<a href="#" class="image icon solid "><img src="images/pic01.jpeg" alt="" /></a>
+						<div class="content">
+							<h3>The First Thing</h3>
+							<p>Vitae natoque dictum etiam semper magnis enim feugiat amet curabitur tempor orci penatibus. Tellus erat mauris ipsum fermentum etiam vivamus eget. Nunc nibh morbi quis fusce lacus.</p>
+						</div>
+					</section>-->
+            </div>
+            <footer class="major container medium">
+					<h3>Get shady with science</h3>
+					<p>Vitae natoque dictum etiam semper magnis enim feugiat amet curabitur tempor orci penatibus. Tellus erat mauris ipsum fermentum etiam vivamus.</p>
+					<ul class="actions special">
+						<li><a href="/Register" class="button">Join our crew</a></li>
+					</ul>
+				</footer>
+
+			</div>
+
+		<!-- Footer -->
+			<%- include('partials/Footer.ejs') %>
+
+			<!--<script>
+				async function read_more(e){
+					e.preventDefault();
+					const link = e.currentTarget;
+					const id = link.id;
+					const res = await fetch("/CoachBio", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({id})
+					});
+					const data = await res.json();
+					window.location.href = data.url;
+				}
+			</script>-->
+
+	</body>
+</body>
+</html>

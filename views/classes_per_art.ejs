@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/Header.ejs') %>
+
+<div class="box alt container" style="padding-bottom: 5rem; padding-top: 5rem;">
+    <div class="content" style="padding-top: 5rem;">				
+            <header class="major container medium" style="padding-top: 5rem;">
+                <h2><%=ClassType%> Classes</h2>
+            </header>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" style="padding-bottom: 5rem;"> 
+            <% for (let i = 0; i < classes.length; i++) {%>
+            <div class="col"> 
+                <div class="card" style="width: 18rem;">
+                    <img src="<%=img_urls[i]%>" class="card-img-top" alt="...">
+                    <div class="card-body">
+
+                        <h5 class="card-title"><%=classes[i].classname%></h5>
+                        <p class="card-text"><%=classes[i].classdesc%></p>
+                        <form action="/create-checkout-session" method="POST">
+                        <input type="hidden" name="price[]" value="<%= classes[i].price_id %>">
+                        <input type="hidden" name="price[]" value="<%= classes[i].class_type %>">
+                        <input type="hidden" name="class_id" value="<%= classes[i].id %>">
+                        <input type="hidden" name="duration" value="<%=classes[i].class_length%>">
+                        <% if(is_loggedIn == 1) {%>
+                        <input type="hidden" name="user_id" value="<%=user.id%>">
+                        <%}%>
+                        <% if (classes[i].class_type == "Subscribe") {%>
+                            <% if (is_loggedIn == 1 && user_classes.includes(classes[i].id)) {%>
+                                <h4>Registered</h4>
+                                <%} else {%> 
+                        <button type="submit" class="btn btn-primary">$<%= classes[i].price%>/month</button>
+                                <%}%>
+                        <%} else {%>
+                            <% if (is_loggedIn == 1 && user_classes.includes(classes[i].id)) {%>
+                                <h4>Registered</h4>
+                                <%} else {%> 
+                        <button type="submit" class="btn btn-primary">$<%= classes[i].price%></button>
+                        <%}%>
+                        <%}%>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <%}%>
+        </div>
+    </div>
+                <footer class="major container medium">
+                <ul class="actions special">
+                <li><a href="/Register" class="button">Join our crew</a></li>
+                </ul>
+                </footer>
+</div>
+<%- include('partials/Footer.ejs') %>   

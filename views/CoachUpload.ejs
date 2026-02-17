@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/Header.ejs') %>
+<body>
+
+<div style="padding: 7.5rem;">
+<% if (coach_edit == 0){%>
+<form action="/uploadCoachPic" method="POST" enctype="multipart/form-data">
+    <label for="Title">First Name</label><br>
+    <input type="text" name="Fn"><br>
+    <label for="Title">Last Name</label><br>
+    <input type="text" name="Ln"><br>
+    <label for="Title">Martial Art</label><br>
+    <input type="text" name="Martial_Art"><br>
+    <label for="Title">Martial Background</label><br>
+    <textarea type="text" name="Background"  rows="10" cols="15"></textarea><br>
+    <input type="file" name="image" required>
+    <input type="submit">
+</form>
+<%} else if (coach_edit == 1) {%>
+<form action="/EditCoach" method="POST">
+    <input type="hidden" name="id" value="<%=the_coach.id%>">
+    <label for="Title">First Name</label><br>
+    <input type="text" name="Fn" value="<%=the_coach.firstname%>"><br>
+    <label for="Title">Last Name</label><br>
+    <input type="text" name="Ln" value="<%=the_coach.lastname%>"><br>
+    <label for="Title">Martial Art</label><br>
+    <input type="text" name="Martial_Art" value="<%=the_coach.artform%>"><br>
+    <label for="Title">Martial Background</label><br>
+    <textarea type="text" name="Background"  rows="10" cols="15"><%=the_coach.martial_bg%></textarea><br>
+    <input type="submit">
+</form>
+<%}%>
+</div>
+<div style="padding-top: 7.5rem;">
+<%- include('partials/Footer.ejs') %> 
+</div>  
+</body>
+<script>
+
+   /* document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+    const myFile = document.getElementById('myFile');
+    const formData = new FormData();
+    formData.append("photo", myFile.myFile);
+    
+    fetch('http://127.0.0.1:3000/UploadCoachPic', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(res => res.json())
+    .then(data => console.log(data));
+    });*/
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/Header.ejs') %>
+<body>
+
+<p>Click on the "Choose File" button to upload a file:</p>
+<div style="padding: 7.5rem;">
+<% if (ClassEdit == 0) {%>
+<form action="/CreateNewClass" method="POST">
+    <label for="Title">Class Name</label><br>
+    <input type="text" name="ClassName"><br>
+    <label for="Title">Class Description</label><br>
+    <textarea type="text" name="ClassDesc" rows="10" cols="15"></textarea><br>
+    <label for="Title">Price</label><br>
+    <input type="number" name="price" min="0" max="1000" step="0.01" /><br>
+    <label for="Martial">Martial Art:</label>
+        <select name="Martial">
+            <% for (let i = 0; i < martials.length; i++) { %>
+            <option value="<%=martials[i]%>"><%=martials[i]%></option>
+            <% } %>
+        </select><br>
+    <label for="ClassType">Class Type</label>
+        <select name="ClassType">
+            <option value="One-time">One-time</option>
+            <option value="Subscribe">Subscription</option>
+        </select><br>
+    <label for="Duration">Duration</label>
+        <select name="Duration">
+            <option value="8">8 Weeks</option>
+            <option value="12">12 Weeks</option>
+            <option value="Null">Not Applicable</option>
+        </select><br>
+    <label for="Coach">Assign Coach</label>
+        <select name="AssignedCoach">
+            <% for (let i = 0; i < coaches.length; i++) { %>
+             <option value='<%- JSON.stringify({
+                id: coaches[i].id,
+                firstname: coaches[i].firstname,
+                lastname: coaches[i].lastname
+                }) %>'>
+                <%=coaches[i].firstname%> <%=coaches[i].lastname%>
+            </option>
+            <% } %>
+        </select><br>
+    <label for="Title">Price ID</label><br>
+    <input type="text" name="PriceID"><br>
+    <input type="submit">
+</form>
+<%} else if (ClassEdit == 1) {%>
+    <form action="/EditClass" method="POST">
+    <label for="Title">Class Name</label><br>
+    <input type="text" name="ClassName" value="<%=the_class.classname%>"><br>
+    <label for="Title">Class Description</label><br>
+    <textarea type="text" name="ClassDesc" rows="10" cols="15" ><%=the_class.classdesc%></textarea><br>
+    <label for="Title">Price</label><br>
+    <input type="number" name="price" min="0" max="1000" step="0.01" value="<%=the_class.price%>"/><br>
+    <input type="hidden" name="class_id" value="<%= the_class.id %>">
+    <label for="Martial">Martial Art:</label>
+        <select name="Martial" >
+            <option value="<%=the_class.artform%>"><%=the_class.artform%></option>
+            <% for (let i = 0; i < martials.length; i++) { %>
+            <option value="<%=martials[i]%>"><%=martials[i]%></option>
+            <% } %>
+        </select><br>
+    <label for="ClassType">Class Type</label>
+        <select name="ClassType">
+            <option value="<%=the_class.class_type%>"><%=the_class.class_type%></option>
+            <option value="One-time">One-time</option>
+            <option value="Subscribe">Subscription</option>
+        </select><br>
+    <label for="Duration">Duration</label>
+        <select name="Duration">
+            <% if (the_class.class_length == null) {%>
+            <option value="Null">Not Applicable</option>
+            <%}else{%>
+            <option value="<%=the_class.class_length%>"><%=the_class.class_length%> Weeks</option>
+            <%}%>
+            <option value="8">8 Weeks</option>
+            <option value="12">12 Weeks</option>
+            <option value="Null">Not Applicable</option>
+        </select><br>
+    <label for="Coach">Assign Coach</label>
+        <select name="AssignedCoach">
+            <% for (let i = 0; i < coaches.length; i++) { %>
+            <option value='<%- JSON.stringify({
+                id: coaches[i].id,
+                firstname: coaches[i].firstname,
+                lastname: coaches[i].lastname
+                }) %>'>
+                <%=coaches[i].firstname%> <%=coaches[i].lastname%>
+            </option>
+            <% } %>
+        </select><br>
+    <label for="Title">Price ID</label><br>
+    <input type="text" name="PriceID" value="<%=the_class.price_id%>"><br>
+    <input type="submit" value="update">
+</form>
+
+<%}%>
+</div>
+<div style="padding-top: 7.5rem;">
+<%- include('partials/Footer.ejs') %> 
+</div>  
+</body>
+
+<script>
+
+   /* document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+    const myFile = document.getElementById('myFile');
+    const formData = new FormData();
+    formData.append("photo", myFile.myFile);
+    
+    fetch('http://127.0.0.1:3000/UploadCoachPic', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(res => res.json())
+    .then(data => console.log(data));
+    });*/
+</script>
+</body>
+</html>
