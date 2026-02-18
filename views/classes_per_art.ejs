@@ -7,9 +7,9 @@
             <header class="major container medium" style="padding-top: 5rem;">
                 <h2><%=ClassType%> Classes</h2>
             </header>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" style="padding-bottom: 5rem;"> 
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 justify-content-center" style="padding-bottom: 5rem;"> 
             <% for (let i = 0; i < classes.length; i++) {%>
-            <div class="col"> 
+            <div class="col d-flex justify-content-center"> 
                 <div class="card" style="width: 18rem;">
                     <img src="<%=img_urls[i]%>" class="card-img-top" alt="...">
                     <div class="card-body">
